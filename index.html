@@ -45,6 +45,30 @@
   .gd .step h3 { margin: 0 0 10px; }
   .gd .step img { max-width: 100%; border: 1px solid var(--bd); border-radius: 6px; }
   .gd .step p { white-space: pre-wrap; line-height: 1.6; }
+  /* 사용법 도식 */
+  .how { background: #fff; border: 1px solid var(--bd); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .tipb { position: relative; cursor: help; }
+  .tipb:focus { outline: none; }
+  .tip { position: absolute; z-index: 20; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: min(240px, 70vw); background: #1e293b; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 400; line-height: 1.5; text-align: left; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .tipb:hover > .tip, .tipb:focus > .tip { opacity: 1; }
+  .tipb:first-child > .tip { left: 0; transform: none; }
+  .tipb:last-child > .tip { left: auto; right: 0; transform: none; }
+  .grp:first-child .chip:nth-child(2) > .tip { left: 0; transform: none; }   /* 맨 왼쪽 아이콘의 말풍선이 화면 밖으로 나가지 않게 */
+  .flow { display: flex; align-items: center; gap: 8px; }
+  .flow .ar { width: 20px; height: 20px; color: var(--mut); }
+  .fc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border: 1px solid var(--bd); border-radius: 10px; background: #f8fafc; font-weight: 600; }
+  .fc .ic { width: 40px; height: 40px; color: var(--c); }
+  .fc i { font-style: normal; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-size: 12px; text-align: center; }
+  .fc:hover, .fc:focus { border-color: var(--c); background: #eef4ff; }
+  .strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .grp { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 8px 8px; border: 1px dashed var(--bd); border-radius: 10px; }
+  .grp > em { flex-basis: 100%; font-style: normal; font-size: 11px; color: var(--mut); }
+  .chip { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 52px; padding: 6px 0; border-radius: 8px; font-size: 11px; color: var(--tx); }
+  .chip .ic { color: var(--c); }
+  .chip:hover, .chip:focus { background: #eef4ff; }
+  .how-hint { margin: 10px 0 0; font-size: 12px; color: var(--mut); }
+  @media (max-width: 640px) { .flow { flex-wrap: wrap; } .flow .ar { display: none; } .fc { flex: 1 1 40%; } }
   @media print {
     header, .row, section:not(#p3):not(#p4), #p4 > :not(.doc) { display: none !important; }
     body, main { background: #fff; padding: 0; }
@@ -61,6 +85,31 @@
 </nav></header>
 <main>
   <section id="p1" class="on">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2 6 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="9" rx="2" stroke-dasharray="3 2"/><path d="M12 3v9M8.5 8.5L12 12l3.5-3.5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+<symbol id="i-click" viewBox="0 0 24 24"><path d="M8 3v13l3-3 2.5 5 2-1-2.5-5H17z"/></symbol>
+<symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+<symbol id="i-num" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.5 9.5L12.5 8v8"/></symbol>
+<symbol id="i-mask" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor"/></symbol>
+<symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H18a3 3 0 003-3A9 9 0 0012 3z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></symbol>
+</defs></svg>
+    <div class="how" role="group" aria-label="사용 방법">
+      <div class="flow"><div class="tipb fc" tabindex="0"><svg class="ic"><use href="#i-doc"/></svg><i>1</i><span>제목</span><div class="tip" role="tooltip">제목을 입력합니다(필수). 목적과 작성자는 선택입니다.<br>저장해 둔 HTML이 있으면 아래 점선 영역에 끌어놓아 이어서 수정합니다.</div></div><svg class="ic ar"><use href="#i-arrow"/></svg><div class="tipb fc" tabindex="0"><svg class="ic"><use href="#i-img"/></svg><i>2</i><span>작성</span><div class="tip" role="tooltip">이미지를 올리면 단계가 하나 생기고 바로 편집됩니다.<br>단계마다 제목과 설명을 적고, ↑↓로 순서를 바꿉니다.</div></div><svg class="ic ar"><use href="#i-arrow"/></svg><div class="tipb fc" tabindex="0"><svg class="ic"><use href="#i-eye"/></svg><i>3</i><span>검토</span><div class="tip" role="tooltip">완성될 문서를 미리 봅니다.<br>고칠 곳이 있으면 「수정하기」로 돌아갑니다.</div></div><svg class="ic ar"><use href="#i-arrow"/></svg><div class="tipb fc" tabindex="0"><svg class="ic"><use href="#i-check"/></svg><i>4</i><span>완성</span><div class="tip" role="tooltip">PDF, HTML, PPT 중에서 골라 저장합니다.</div></div></div>
+      <div class="strip">
+        <div class="grp"><em>첨부</em><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-drag"/></svg><span>끌어놓기</span><div class="tip" role="tooltip">이미지 파일을 화면 아무 곳에나 끌어다 놓습니다.<br>여러 장이면 장마다 단계가 생깁니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-paste"/></svg><span>붙여넣기</span><div class="tip" role="tooltip">화면을 캡처한 뒤 Ctrl+V(Mac은 ⌘+V)로 붙여넣습니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-click"/></svg><span>선택</span><div class="tip" role="tooltip">2단계의 점선 영역을 클릭해 파일을 고릅니다.</div></div></div>
+        <div class="grp"><em>편집</em><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-rect"/></svg><span>사각형</span><div class="tip" role="tooltip">강조할 곳을 네모로 둘러쌉니다.<br>끌어서 옮기고 모서리로 크기를 조절합니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-circle"/></svg><span>원</span><div class="tip" role="tooltip">동그라미로 표시합니다. 크기와 위치는 사각형과 같게 조절합니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-arrow"/></svg><span>화살표</span><div class="tip" role="tooltip">가리킬 곳에 화살표를 둡니다. 끌어서 방향과 길이를 맞춥니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-text"/></svg><span>텍스트</span><div class="tip" role="tooltip">이미지 위에 글자를 넣습니다.<br>더블클릭하면 글을 고칠 수 있습니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-num"/></svg><span>번호</span><div class="tip" role="tooltip">순서 표시를 넣습니다. 번호는 ①②③… 자동으로 이어집니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-mask"/></svg><span>가리기</span><div class="tip" role="tooltip">개인정보 등을 검은 상자로 덮습니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-pal"/></svg><span>공통</span><div class="tip" role="tooltip">색상 칸에서 색을 바꿉니다.<br>도형을 선택하고 Delete 키를 누르면 지워집니다.</div></div></div>
+        <div class="grp"><em>저장</em><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-doc"/></svg><span>PDF</span><div class="tip" role="tooltip">인쇄 창이 열리면 「PDF로 저장」을 고릅니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-doc"/></svg><span>HTML</span><div class="tip" role="tooltip">다시 불러와 도형까지 수정할 수 있습니다.<br>이미지가 파일 안에 들어 있어 이 파일 하나만 보내면 됩니다.</div></div><div class="tipb chip" tabindex="0"><svg class="ic"><use href="#i-doc"/></svg><span>PPT</span><div class="tip" role="tooltip">터틀 스타일 슬라이드로 만듭니다.<br>표지, 목차, 단계별 슬라이드, 마무리 순서입니다.</div></div></div>
+      </div>
+      <p class="how-hint">아이콘에 마우스를 올려 보세요.</p>
+    </div>
     <h2>가이드 문서 제목 설정</h2>
     <div class="drop" id="open" style="padding:14px">이전에 저장한 HTML로 이어서 수정하려면 <b>여기로 끌어놓거나 클릭</b>하세요.</div>
     <input type="file" id="openFile" accept=".html,.htm,text/html" hidden>

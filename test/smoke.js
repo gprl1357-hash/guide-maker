@@ -7,6 +7,10 @@ const path = require('path'), assert = require('assert');
   if (process.env.PPTX) await p.route('**/pptxgen.bundle.js', r => r.fulfill({ path: process.env.PPTX, contentType: 'text/javascript' }));
   p.on('pageerror', e => { throw e; });
   await p.goto(process.env.URL || 'file://' + path.resolve(__dirname, '../index.html'));
+  // 첫 페이지 사용법: 아이콘 17개, 마우스를 올리면 상세 설명이 나타남
+  assert.strictEqual(await p.locator('.how .tipb').count(), 17);
+  await p.locator('.flow .tipb').nth(1).hover();
+  await p.waitForFunction(() => getComputedStyle(document.querySelector('.flow .tipb:nth-of-type(2) .tip')).opacity === '1');
   await p.fill('#title', '테스트 <가이드>');
   await p.fill('#purpose', '목적 설명');
   await p.click('[data-go="2"]');
